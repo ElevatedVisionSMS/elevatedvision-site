@@ -449,7 +449,7 @@ const SECTIONS = [
       { id: 'phone', label: 'Main business phone number', type: 'text', req: 1 },
       { id: 'legal_name', label: 'Legal business name, if different', type: 'text' },
       { id: 'owner', label: 'Your name and role', type: 'text', req: 1 },
-      { id: 'what_we_do', label: 'In one sentence, what does your business do?', type: 'text', req: 1 },
+      { id: 'what_we_do', label: 'In one sentence, what do you do and who do you do it for?', type: 'text', req: 1 },
       { id: 'setup', label: 'Which of these are true for your business?', type: 'chips', opts: SETUP,
         help: 'Pick all that apply. We use this to skip questions that do not fit you.' },
       { id: 'ai_jobs', label: 'Where would you like help from Elevated Vision?', type: 'chips', opts: JOBS, req: 1,
@@ -470,7 +470,7 @@ const SECTIONS = [
       { id: 'contact_public', label: 'Other ways customers reach you (email, booking link, WhatsApp)', type: 'textarea',
         help: 'Only what you would post publicly.' },
       { id: 'hours', label: 'Business hours', type: 'textarea' },
-      { id: 'links', label: 'Website and social media links', type: 'textarea' }
+      { id: 'links', label: 'Social media links', type: 'textarea', help: 'Paste each one. We already have your website.' }
     ]
   },
   {
@@ -478,10 +478,8 @@ const SECTIONS = [
     intro: 'So our ideas fit what you are working toward.',
     q: [
       { id: 'mission', label: 'Your one big goal (where do you want to be in 3 to 5 years?)', type: 'textarea', req: 1 },
-      { id: 'targets', label: 'Two or three targets for the next 12 months', type: 'textarea', req: 1 },
+      { id: 'targets', label: 'Two or three targets for the next 12 months', type: 'textarea', req: 1, help: 'Give each one a number and a date if you can, like the example.' },
       { id: 'goals_90', label: 'What matters most in the next 90 days?', type: 'textarea' },
-      { id: 'guardrails', label: 'Lines you will not cross, even for more money', type: 'textarea',
-        help: 'These keep us from suggesting things you would never do.' },
       { id: 'challenge', label: 'Your biggest challenge right now', type: 'textarea' },
       { id: 'calendar', label: 'Your year: busy and slow seasons, holidays and events that matter', type: 'textarea' }
     ]
@@ -490,14 +488,12 @@ const SECTIONS = [
     id: 'message', phase: 1, title: 'Your brand message', file: 'brand',
     intro: 'How you explain what you do, and the promise behind it.',
     q: [
-      { id: 'one_liner', label: 'One sentence on what you do and who you do it for', type: 'text', req: 1 },
       { id: 'tagline', label: 'Your tagline or short promise, if you have one', type: 'text' },
       { id: 'belief', label: 'What do you believe that shapes how you work?', type: 'textarea' },
-      { id: 'problem', label: 'What problem do your customers have before they find you?', type: 'textarea', req: 1 },
+      { id: 'problem', label: 'What problem do your customers have before they find you?', type: 'textarea', req: 1, help: 'Use the words customers use on calls, in messages or in reviews. Those phrases make great headlines.' },
       { id: 'plan', label: 'Your simple plan or steps for customers (3 steps works well)', type: 'textarea' },
       { id: 'signature', label: 'A method, framework or signature idea you always use', type: 'textarea',
         help: 'Optional. A named way of working helps everything we write sound like you.' },
-      { id: 'never_promise', label: 'What do you never promise?', type: 'textarea', req: 1 },
       { id: 'three_words', label: 'Three words that describe how your brand comes across', type: 'text', req: 1 }
     ]
   },
@@ -508,10 +504,8 @@ const SECTIONS = [
       { id: 'best_client', label: 'Describe your best customers in one or two sentences', type: 'textarea', req: 1, help: 'Include any other groups you serve.' },
       { id: 'not_fit', label: 'Who is NOT a good fit for you?', type: 'textarea', req: 1 },
       { id: 'why_us', label: 'Why do customers choose you?', type: 'textarea', req: 1, help: 'Use what customers actually tell you.' },
-      { id: 'their_words', label: 'How do customers describe their problem, in their own words?', type: 'textarea',
-        help: 'The exact phrases people use on calls, in messages or reviews. Great for headlines and ads.' },
       { id: 'objections', label: 'What makes people hesitate, and how do you answer?', type: 'repeat',
-        fields: [['worry', 'What they worry about'], ['answer', 'How you answer']] },
+        fields: [['worry', 'What they worry about'], ['answer', 'How you answer']], help: 'Include price, like "it is too expensive" or "someone else is cheaper."' },
       { id: 'find_us', label: 'How do customers usually find you?', type: 'chips',
         opts: [['google', 'Google search'], ['maps', 'Google Maps'], ['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'],
           ['linkedin', 'LinkedIn'], ['referrals', 'Referrals and word of mouth'], ['repeat', 'Repeat customers'], ['walkins', 'Walk-ins'],
@@ -529,7 +523,7 @@ const SECTIONS = [
       { id: 'services_link', label: 'Or paste a link to your menu or price list instead', type: 'text', help: 'A web page or a shared file link saves you typing.' },
       { id: 'best_sellers', label: 'Which offers are most popular, and which do you want to grow?', type: 'textarea' },
       { id: 'pricing_how', label: 'How do you price your work?', type: 'textarea' },
-      { id: 'minimums', label: 'Minimums, deposits or lead times', type: 'textarea' },
+      { id: 'minimums', label: 'Minimums or deposits', type: 'textarea' },
       { id: 'packages', label: 'Packages, bundles, memberships or gift cards', type: 'textarea' },
       { id: 'not_offered', label: 'What do people ask for that you do NOT offer?', type: 'textarea', req: 1,
         help: 'This keeps us from promising things you do not do.' },
@@ -557,10 +551,6 @@ const SECTIONS = [
         ex: 'No overweight containers over 44,000 lbs. No hazmat. No Key West.' },
       { id: 'lg_tracking', label: 'How customers get updates', type: 'textarea', show: a => ind(a, 'logistics'),
         ex: 'Text update at pickup and delivery, photo of the seal, signed proof of delivery by email the same day.' },
-      { id: 'lg_creds', label: 'Credentials customers ask about', type: 'textarea', show: a => ind(a, 'logistics'),
-        help: 'Only what you would put on a carrier packet.',
-        ex: 'USDOT and MC numbers, TWIC cards for all drivers, cargo insurance certificate on request.' },
-
       /* trades */
       { id: 'tr_jobs', label: 'Types of jobs you take, and the size range', type: 'textarea', show: a => ind(a, 'trades'),
         ex: 'Interior and exterior painting, cabinet refinishing, drywall repair. From one room to full homes and small offices.' },
@@ -691,7 +681,7 @@ const SECTIONS = [
       { id: 'process', label: 'Walk us through what happens from first contact to job done', type: 'textarea', req: 1 },
       { id: 'quote_info', label: 'What do you need from a customer before you can quote or take an order?', type: 'textarea' },
       { id: 'booking', label: 'How do customers book, and how far ahead?', type: 'textarea', show: a => has(a, 'setup', 'appts') },
-      { id: 'turnaround', label: 'Typical turnaround or response times', type: 'textarea' },
+      { id: 'turnaround', label: 'Typical lead times, turnaround or response times', type: 'textarea' },
       { id: 'roles', label: 'Who handles what?', type: 'repeat', show: a => has(a, 'setup', 'team'),
         fields: [['role', 'Role or first name'], ['handles', 'What they handle']], help: 'Roles or first names are enough.' },
       { id: 'tools', label: 'Software and apps you use', type: 'chips',
@@ -722,10 +712,10 @@ const SECTIONS = [
     id: 'rules', phase: 1, title: 'Speaking for your business', file: 'claude',
     intro: 'How we should represent you, and what needs your OK first.',
     q: [
-      { id: 'never_do', label: 'What should we never say, promise or do for your business?', type: 'textarea', req: 1 },
+      { id: 'never_do', label: 'What should we never say, promise or do for your business, even for more money?', type: 'textarea', req: 1 },
       { id: 'approve', label: 'What needs your OK before it happens?', type: 'textarea', req: 1 },
       { id: 'handoff', label: 'When should a customer be sent straight to you, and how?', type: 'textarea', req: 1 },
-      { id: 'private', label: 'What should always stay private?', type: 'textarea', help: 'For example: your costs and margins, client names, staff details.' },
+      { id: 'private', label: 'What should stay private and off your marketing?', type: 'textarea', help: 'For example: your costs and margins, client names, staff details, topics or images you do not want used.' },
       { id: 'required_wording', label: 'Any wording or disclaimers you must always use?', type: 'textarea' },
       { id: 'decisions', label: 'Decisions you have already made', type: 'repeat',
         fields: [['decision', 'Decision'], ['why', 'Why']], help: 'So we do not ask you again.' },
@@ -765,9 +755,11 @@ const SECTIONS = [
       { id: 'reviews', label: 'Paste 3 to 5 real reviews or kind words you are proud of', type: 'textarea',
         help: 'Copy them exactly, with the first name and where they came from. We quote these and never invent new ones.' },
       { id: 'proof', label: 'Numbers you are proud of and can share', type: 'textarea', help: 'Only real numbers.' },
-      { id: 'credentials', label: 'Licenses, certifications, awards or memberships', type: 'textarea' },
+      { id: 'credentials', label: 'Licenses, certifications, insurance, awards or memberships', type: 'textarea', help: 'Include numbers customers ask for, like MC and DOT numbers.' },
       { id: 'proud_story', label: 'Tell us about a customer you helped that you are proud of', type: 'textarea',
         help: 'What they needed, what you did and how it turned out. Stories like this become posts, videos and case studies.' },
+      { id: 'big_win', label: 'Your biggest business win so far', type: 'textarea', help: 'Optional. A milestone you are proud of, like a big contract, a new location or a record month.' },
+      { id: 'setback', label: 'A setback you faced and what it taught you', type: 'textarea', help: 'Optional. Real lessons make your story stronger and help us avoid repeating them.' },
       { id: 'review_link', label: 'Your Google review link, if you have one', type: 'text',
         help: 'In your Google Business Profile, choose Ask for reviews and copy the link.' },
       { id: 'permission', label: 'Can we name customers or show their photos?', type: 'select',
@@ -780,7 +772,6 @@ const SECTIONS = [
     intro: 'How you handle the moments that matter, so we follow your lead.',
     q: [
       { id: 'sc_price_first', label: 'A new lead asks "How much?" before you have any details. What do you say?', type: 'textarea', req: 1 },
-      { id: 'sc_discount', label: 'Someone asks for a discount or says a competitor is cheaper. What do you do?', type: 'textarea' },
       { id: 'sc_upset', label: 'A customer is upset because something went wrong. What do you do first, and what can you offer?', type: 'textarea', req: 1 },
       { id: 'sc_after_hours', label: 'Someone messages after hours with something urgent. What should happen?', type: 'textarea' },
       { id: 'sc_late_pay', label: 'A customer is late paying. How and when do you follow up?', type: 'textarea' },
@@ -804,7 +795,7 @@ const SECTIONS = [
     id: 'p_website', phase: 3, pack: 'website', title: 'Website', file: 'marketing',
     intro: 'What your website needs to do and include.',
     q: [
-      { id: 'website_status', label: 'Do you have a website now? What do you like or dislike about it?', type: 'textarea' },
+      { id: 'website_status', label: 'What do you like or dislike about your current website?', type: 'textarea', help: 'Skip if you do not have one yet.' },
       { id: 'website_goal', label: 'What is the number one thing a visitor should do on your site?', type: 'text' },
       { id: 'pages', label: 'Pages you want', type: 'chips',
         opts: [['home', 'Home'], ['about', 'About'], ['services', 'Services or menu'], ['gallery', 'Gallery'], ['reviews', 'Reviews'], ['faq', 'FAQ'],
@@ -824,7 +815,6 @@ const SECTIONS = [
       { id: 'gbp', label: 'Do you have a Google Business Profile?', type: 'select',
         opts: [['yes', 'Yes, and I can log in'], ['other', 'Yes, but someone else manages it'], ['unsure', 'Not sure'], ['no', 'No']] },
       { id: 'gbp_category', label: 'Main Google category, plus any extra categories', type: 'text' },
-      { id: 'gbp_services', label: 'Services or products to list on your profile', type: 'textarea' },
       { id: 'gbp_attributes', label: 'Which of these describe your business?', type: 'chips',
         opts: [['women', 'Women-owned'], ['latino', 'Latino-owned'], ['black', 'Black-owned'], ['veteran', 'Veteran-owned'], ['lgbtq', 'LGBTQ+ friendly'],
           ['wheelchair', 'Wheelchair accessible'], ['online_appts', 'Online appointments'], ['onsite', 'On-site services'], ['spanish', 'Spanish spoken']] },
@@ -838,11 +828,9 @@ const SECTIONS = [
       { id: 'channels', label: 'Where are you active online?', type: 'chips',
         opts: [['instagram', 'Instagram'], ['facebook', 'Facebook'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['youtube', 'YouTube'],
           ['gbp', 'Google Business Profile'], ['nextdoor', 'Nextdoor'], ['whatsapp', 'WhatsApp Business'], ['newsletter', 'Email newsletter'], ['x', 'X']] },
-      { id: 'handles', label: 'Your handles on each platform', type: 'textarea' },
       { id: 'posting', label: 'How often do you post now, and what kind of posts get the best response?', type: 'textarea' },
       { id: 'topics', label: 'Topics you could talk about all day', type: 'textarea', help: 'Tips, common mistakes, myths, behind the scenes.' },
-      { id: 'community', label: 'Community work, partnerships or causes you support', type: 'textarea' },
-      { id: 'keep_off', label: 'Topics, people or images to keep off your marketing', type: 'textarea' }
+      { id: 'community', label: 'Community work, partnerships or causes you support', type: 'textarea' }
     ]
   },
   {
@@ -869,7 +857,7 @@ const SECTIONS = [
       { id: 'cta_words', label: 'Your main call to action, in your words', type: 'text' },
       { id: 'lead_offer', label: 'What could you offer to get a new customer to reach out?', type: 'textarea',
         help: 'A free estimate, a checklist, a first-visit discount, a free sample, a quick audit.' },
-      { id: 'audience', label: 'Who should your ads reach?', type: 'textarea', help: 'Area, age range, interests, job titles or types of companies.' },
+      { id: 'audience', label: 'Anything to add about who your ads should reach?', type: 'textarea', help: 'We start from your best customers. Add an area, age range, interests or job titles.' },
       { id: 'lead_where', label: 'Where should new leads go?', type: 'text' },
       { id: 'budget', label: 'Monthly ad and marketing budget', type: 'select', help: 'Optional. It helps us suggest what fits.',
         opts: [['u300', 'Under $300'], ['300', '$300 to $1,000'], ['1000', '$1,000 to $3,000'], ['3000', 'More than $3,000'], ['unsure', 'Not sure yet']] }
@@ -907,9 +895,9 @@ const G = (title, parts, help) => ({ g: title, parts, help });
 const LAYOUT = {
   start: ['industry', G('The basics', ['biz_name', 'website', 'phone', 'owner', 'what_we_do', 'legal_name'], 'We ask for your name, website and phone first so we can match your business correctly.'), 'setup', 'ai_jobs'],
   who: [G('Where to find you', ['location', 'address', 'service_area', 'hours', 'contact_public', 'links']), 'story', G('A few more details', ['founded', 'team_size'])],
-  goals: [G('Your goals', ['mission', 'targets', 'goals_90']), G('What could get in the way', ['challenge', 'guardrails']), 'calendar'],
-  message: [G('How you explain what you do', ['one_liner', 'tagline', 'problem', 'plan']), G('What you stand for', ['belief', 'signature', 'never_promise'])],
-  customers: [G('Your customers', ['best_client', 'not_fit']), G('Why they choose you', ['why_us', 'their_words', 'find_us']), G('Hesitations and competitors', ['objections', 'competitors'])],
+  goals: [G('Your goals', ['mission', 'targets', 'goals_90']), 'challenge', 'calendar'],
+  message: [G('How you explain what you do', ['tagline', 'problem', 'plan']), G('What you stand for', ['belief', 'signature'])],
+  customers: [G('Your customers', ['best_client', 'not_fit']), G('Why they choose you', ['why_us', 'find_us']), G('Hesitations and competitors', ['objections', 'competitors'])],
   offers: [G('What you sell', ['services', 'services_link']), G('Pricing', ['pricing_how', 'minimums', 'packages', 'promos']), G('Focus and limits', ['best_sellers', 'not_offered', 'referrals_out'])],
   industry: 'auto',
   voice: [G('Your style', ['three_words', 'sound_like', 'never_sound']), G('Words and details', ['words_use', 'words_avoid', 'languages', 'emoji', 'sign_off']), 'sample'],
@@ -917,12 +905,12 @@ const LAYOUT = {
   faq: [G('Questions customers ask', ['faqs', 'faqs_link']), G('Payments and policies', ['payment_methods', 'payment_terms', 'cancel', 'refunds', 'warranty', 'shipping'])],
   rules: [G('What we should never say or share', ['never_do', 'private', 'required_wording', 'own_rule']), G('Approvals and decisions', ['approve', 'handoff', 'decisions', 'open_questions', 'time_zone'])],
   assets: [G('Your logo', ['logo_files', 'logo_upload']), G('Colors and fonts', ['colors', 'fonts', 'font_upload']), G('Photos', ['photos', 'assets_where', 'visual'])],
-  proof: ['reviews', G('Proof you can share', ['proof', 'credentials', 'proud_story', 'review_link', 'permission'])],
-  scenarios: [G('Pricing conversations', ['sc_price_first', 'sc_discount', 'sc_late_pay']), G('When something goes wrong', ['sc_upset', 'sc_industry', 'sc_after_hours', 'sc_reviews'])],
+  proof: ['reviews', G('Proof you can share', ['proof', 'credentials', 'proud_story', 'review_link', 'permission']), G('Wins and setbacks', ['big_win', 'setback'], 'Optional. Skip this card if you like.')],
+  scenarios: [G('Pricing conversations', ['sc_price_first', 'sc_late_pay']), G('When something goes wrong', ['sc_upset', 'sc_industry', 'sc_after_hours', 'sc_reviews'])],
   training: [G('Training', ['sops', 'glossary'])],
   p_website: [G('Your website today', ['website_status', 'website_goal', 'domain']), G('What it should have', ['pages', 'features']), G('Inspiration and search', ['sites_like', 'keywords'])],
-  p_gbp: [G('Your Google profile', ['gbp', 'gbp_category', 'gbp_services']), G('Details and posts', ['gbp_attributes', 'gbp_posts'])],
-  p_social: [G('Where you post', ['channels', 'handles', 'posting']), G('What to post about', ['topics', 'community', 'keep_off'])],
+  p_gbp: [G('Your Google profile', ['gbp', 'gbp_category']), G('Details and posts', ['gbp_attributes', 'gbp_posts'])],
+  p_social: [G('Where you post', ['channels', 'posting']), G('What to post about', ['topics', 'community'])],
   p_video: [G('Your videos', ['video_formats', 'on_camera']), G('Samples (links only)', ['video_samples', 'footage_link'])],
   p_ads: [G('The campaign', ['campaign_goal', 'cta', 'cta_words', 'lead_offer']), G('Who and where', ['audience', 'lead_where', 'budget'])],
   p_print: [G('Print pieces', ['print', 'print_details', 'print_samples'])],
@@ -2000,6 +1988,63 @@ Object.keys(CONTACT).forEach(k => {
 });
 
 
+/* Dec 14 updates: merged questions, goal numbers and dates, wins and setbacks */
+(function () {
+  const firstSentence = t => String(t || '').split(/(?<=\.)\s/)[0];
+  const quotes = t => (String(t || '').match(/"[^"]+"/g) || []).slice(0, 2).join(' ');
+  const NEW = {
+    logistics: { minimums: 'Minimum charge $400 per container.', what_we_do: 'We move containers between South Florida ports and warehouses for importers and freight forwarders, dry and refrigerated.',
+      targets: 'Add 2 trucks by June 2027. Sign 3 importers who move 10 or more containers a month by December 2027. Keep on-time pickups above 98% all year.',
+      big_win: 'Signed our first national forwarder in 2025 and doubled our loads in six months.',
+      setback: 'We lost our biggest customer when a truck broke down twice in one week. Now we keep a backup carrier on call.' },
+    trades: { what_we_do: 'We paint Miami-Dade homes and businesses, inside and out, with a clean, on-time crew and a 2-year warranty.',
+      targets: 'Complete 150 jobs in 2027 (up from 110). Add a third crew by June 2027. Reach 200 Google reviews by December 2027.',
+      minimums: 'Minimum job $800. 30% deposit to book.',
+      turnaround: 'Calls returned the same day. Quotes within 48 hours. We schedule 2 to 3 weeks out. One room in 1 day; a full interior in 4 to 6 days.',
+      big_win: 'We painted a 40-unit condo building on time and on budget, and it led to 3 more buildings.',
+      setback: 'We underquoted a big job and lost money. Now every quote over $5,000 gets a second walkthrough.' },
+    food: { what_we_do: 'We bake gluten-free Cuban breads, pastries and cakes for families living with celiac or a gluten allergy.',
+      targets: 'Launch weekend preorders by March 2027. Land 2 corporate catering clients a month by June 2027. Get into 1 local market by September 2027.',
+      minimums: 'Catering minimum 20 people. Custom cakes need a 50% deposit.',
+      big_win: 'Our first holiday preorder sold out in two days: 300 pastries.',
+      setback: 'A batch was mislabeled at a market once. Now every item gets a printed label before it leaves the kitchen.' },
+    floral: { what_we_do: 'We design custom flowers for Miami\'s biggest moments, from one rose box to a full wedding.',
+      targets: 'Book 20 weddings and quinces in 2027. Launch a weekly flower subscription by April 2027. Reach 1,000 orders by December 2027.',
+      big_win: 'We did the flowers for a 400-guest wedding on Miami Beach, and it brought in 6 referrals.',
+      setback: 'We ran out of roses one Valentine\'s Day. Now we close preorders as soon as supply runs out.' },
+    medical: { what_we_do: 'We help clinical research sites get every specimen picked up and delivered on time.',
+      targets: 'Add 2 new sponsors by June 2027. Support 30 active sites by December 2027. Keep on-time pickups at 99% all year.',
+      big_win: 'We won our first multi-site study in 2025 and grew from 3 to 12 active sites.',
+      setback: 'A courier missed a cutoff during a storm. Now we confirm a backup driver for every weather warning.' },
+    professional: { what_we_do: 'We keep small business owners\' books clean every month and prepare their taxes, so they always know where their money stands.',
+      targets: 'Grow to 80 monthly clients by December 2027. Move 70% of clients to monthly packages by September 2027. Hire a second bookkeeper by June 2027.',
+      big_win: 'We found $18,000 in missed deductions for a client in our first month together.',
+      setback: 'Clients sent documents late and we scrambled every April. Now we send monthly reminders all year.' },
+    retail: { what_we_do: 'We sell curated women\'s clothing and accessories, in our Coral Gables boutique and online, for women who want pieces nobody else is wearing.',
+      targets: 'Grow online sales to 40% of revenue by December 2027. Reach 10,000 Instagram followers by September 2027. Hold 4 pop-up events in 2027.',
+      big_win: 'Our first pop-up sold out in four hours.',
+      setback: 'We over-ordered one brand and sat on it for months. Now we start every new brand with a small order.' },
+    wellness: { what_we_do: 'We give busy women calm, results-focused facials and lash and brow services in a private studio.',
+      targets: 'Reach 150 regular clients by December 2027. Launch a monthly membership by March 2027. Hire a second esthetician by September 2027.',
+      big_win: 'We reached 100 regular clients within a year of opening.',
+      setback: 'We offered too many services at first and nothing stood out. Now we focus on facials and brows.' },
+    other: { what_we_do: 'We groom dogs and cats in a fully equipped van parked right at the owner\'s home.',
+      targets: 'Add a second van by June 2027. Reach 400 regular clients by December 2027. Get 300 Google reviews by December 2027.',
+      big_win: 'We were booked four weeks ahead within our first year.',
+      setback: 'We booked too many pets in one day and had to rush. Now we cap it at six a day.' }
+  };
+  Object.keys(EXAMPLES).forEach(ind => {
+    const e = EXAMPLES[ind];
+    if (!e) return;
+    if (e.their_words) e.problem = e.problem + ' They say things like ' + quotes(e.their_words);
+    if (e.guardrails) e.never_do = e.never_do + ' ' + firstSentence(e.guardrails);
+    if (e.keep_off) e.private = e.private + ' Keep off our marketing: ' + e.keep_off;
+    if (e.links) e.links = e.links.split('\n').filter(l => !/^example\.com$/.test(l.trim())).join('\n');
+    if (e.lg_creds) e.credentials = (e.credentials ? e.credentials + ' ' : '') + e.lg_creds;
+    Object.assign(e, NEW[ind] || {});
+    ['segments', 'one_liner', 'their_words', 'never_promise', 'guardrails', 'sc_discount', 'handles', 'gbp_services', 'keep_off', 'lg_creds'].forEach(k => delete e[k]);
+  });
+})();
 
 /* Elevated Vision Client Brain Builder: turns answers into .md brain files. */
 
@@ -2071,13 +2116,12 @@ function buildBrain(a, platform) {
       line('Areas we serve', 'service_area'), line('Started', 'founded'), line('Team size', 'team_size'),
       a.setup && a.setup.length ? `**How we work:** ${a.setup.map(k => optLabel(SETUP, k)).join('; ')}` : '',
       block('Our story', 'story'), block('Licenses, certifications and awards', 'credentials'),
-      block('Hours', 'hours'), block('Other ways customers reach us', 'contact_public'), block('Website and social media', 'links')
+      block('Hours', 'hours'), block('Other ways customers reach us', 'contact_public'), block('Social media', 'links')
     ]),
     section('2. Goals', [line('Big goal', 'mission'), block('Next 12 months', 'targets'), block('Next 90 days', 'goals_90'),
-      block('Guardrails (lines we will not cross)', 'guardrails'), block('Biggest challenge right now', 'challenge')]),
-    section('3. Brand message', [line('One-liner', 'one_liner'), line('Short promise', 'tagline'), line('Central belief', 'belief'),
-      block('The problem we solve', 'problem'), block('The plan', 'plan'), block('Signature idea', 'signature'),
-      block('What we never promise', 'never_promise')]),
+      block('Biggest challenge right now', 'challenge')]),
+    section('3. Brand message', [line('Short promise', 'tagline'), line('Central belief', 'belief'),
+      block('The problem we solve', 'problem'), block('The plan', 'plan'), block('Signature idea', 'signature')]),
     section('4. Identity', [line('Character', 'three_words'), line('Colors', 'colors'), line('Fonts', 'fonts'), block('Visual style', 'visual')])
   ]));
 
@@ -2091,15 +2135,15 @@ function buildBrain(a, platform) {
   add('business', 'business.md', 'Who you serve, what you sell, prices and your industry details', join([
     '# business.md', `What ${biz} does and for whom.`, stamp,
     section('Who we serve', [val('best_client'), block('Not a fit', 'not_fit')]),
-    section('Why customers choose us', [val('why_us'), block('Numbers we can share', 'proof'),
-      block('How customers describe their problem (their words)', 'their_words'), line('Naming customers or showing their photos', 'permission'),
+    section('Why customers choose us', [val('why_us'), block('Numbers we can share', 'proof'), block('Biggest win so far', 'big_win'),
+      line('Naming customers or showing their photos', 'permission'),
       reviews ? '### What customers say (quote exactly, never invent new reviews)\n\n' + reviews.split('\n').filter(Boolean).map(l => '> ' + l).join('\n>\n') : '',
       line('How customers find us', 'find_us'),
       rows('objections').length ? '### When people hesitate\n\n' + table('objections', ['What they worry about', 'How we answer']) : '',
       rows('competitors').length ? '### Who we are compared with\n\n' + table('competitors', ['Business or type', 'How we are different']) : '']),
     section('What we sell', [table('services', ['Offer', 'Price', 'What is included']), line('Full menu or price list', 'services_link'),
       block('Most popular and most important to grow', 'best_sellers'), block('How we price', 'pricing_how'),
-      block('Minimums, deposits and lead times', 'minimums'), block('Packages, memberships and gift cards', 'packages'),
+      block('Minimums and deposits', 'minimums'), block('Packages, memberships and gift cards', 'packages'),
       val('promos') ? `### Current promotions\n\n${val('promos')}\n\nCheck the end date before mentioning a promotion. If it has passed, do not offer it.` : '',
       block('What we do NOT offer', 'not_offered'), block('Who we refer people to', 'referrals_out')]),
     section(`${industryLabel(a)}: details`, indParts)
@@ -2111,14 +2155,14 @@ function buildBrain(a, platform) {
     section('Brand assets', [line('Logo versions we have', 'logo_files'), line('Photos we have', 'photos'), line('Photo folder', 'assets_where')]),
     section('Website', [block('Our website today', 'website_status'), line('Main thing visitors should do', 'website_goal'), line('Domain', 'domain'),
       line('Pages', 'pages'), line('Features', 'features'), block('Sites we like', 'sites_like'), block('What customers search for', 'keywords')]),
-    section('Google Business Profile', [line('Status', 'gbp'), line('Categories', 'gbp_category'), block('Services to list', 'gbp_services'),
+    section('Google Business Profile', [line('Status', 'gbp'), line('Categories', 'gbp_category'),
       line('Attributes', 'gbp_attributes'), block('Weekly post ideas', 'gbp_posts')]),
-    section('Social media', [line('Active on', 'channels'), block('Handles', 'handles'), block('Posting now and what works', 'posting'),
-      block('Topics we can talk about all day', 'topics'), block('Community work and causes', 'community'), block('Keep off our marketing', 'keep_off')]),
+    section('Social media', [line('Active on', 'channels'), block('Posting now and what works', 'posting'),
+      block('Topics we can talk about all day', 'topics'), block('Community work and causes', 'community')]),
     section('Video', [line('Where videos run', 'video_formats'), block('On camera and style', 'on_camera'), block('Video samples we like (links)', 'video_samples'),
       line('Our footage folder', 'footage_link')]),
     section('Ads, campaigns and lead generators', [block('Campaign goal', 'campaign_goal'), line('Next step we want people to take', 'cta'),
-      line('Main call to action', 'cta_words'), block('Offer to get people to reach out', 'lead_offer'), block('Who to reach', 'audience'),
+      line('Main call to action', 'cta_words'), block('Offer to get people to reach out', 'lead_offer'), block('Who to reach (beyond our best customers)', 'audience'),
       line('Where leads go', 'lead_where'), line('Monthly budget', 'budget')]),
     section('Flyers and print', [line('Pieces', 'print'), block('Sizes, quantities and where they go', 'print_details'), block('Print samples we like', 'print_samples')]),
     section('Digital signage', [line('Screens now', 'signage'), block('Where and how many', 'signage_detail'), line('What screens show', 'signage_content'),
@@ -2159,7 +2203,7 @@ Read it back. If it does not sound like something we would say to a customer fac
     '# operations.md', `How the work gets done at ${biz}.`, stamp,
     section('Our process', [val('process')]),
     section('Before we quote or take an order', [val('quote_info')]),
-    section('Booking and timing', [block('How customers book', 'booking'), block('Turnaround and response times', 'turnaround')]),
+    section('Booking and timing', [block('How customers book', 'booking'), block('Lead times, turnaround and response times', 'turnaround')]),
     section('Who handles what', [table('roles', ['Role', 'Handles'])]),
     section('Tools we use', [[val('tools'), val('tools_other')].filter(Boolean).join(', ')]),
     section('Step-by-step tasks', [val('sops')]),
@@ -2172,7 +2216,7 @@ Read it back. If it does not sound like something we would say to a customer fac
     '# faqs-policies.md', `Answers ${biz} gives often. Use these answers as written.`, stamp,
     section('Frequently asked questions', faqRows.map(r => `### ${cell(r.q) || 'Question'}\n\n${String(r.a || '').trim()}`).concat([line('More answers', 'faqs_link')])),
     section('Payments', [line('We accept', 'payment_methods'), block('Payment terms', 'payment_terms')]),
-    section('How we handle real situations', ['sc_price_first', 'sc_discount', 'sc_upset', 'sc_after_hours', 'sc_late_pay', 'sc_reviews', 'sc_industry']
+    section('How we handle real situations', ['sc_price_first', 'sc_upset', 'sc_after_hours', 'sc_late_pay', 'sc_reviews', 'sc_industry']
       .map(id => block(id === 'sc_industry' ? scenarioLabel(a) : QMAP[id].label, id))),
     section('Policies', [block('Cancellations and rescheduling', 'cancel'), block('Refunds, returns and redos', 'refunds'),
       block('Warranties and guarantees', 'warranty'), block('Shipping, delivery and pickup', 'shipping')])
@@ -2189,7 +2233,7 @@ Read it back. If it does not sound like something we would say to a customer fac
     '## Decisions (so you stop asking)\n\nAdd one line each time we decide something. Newest at the bottom.\n\n| Date | Decision | Why |\n| --- | --- | --- |\n' +
       memRows.map(r => `| ${date} | ${r[0]} | ${r[1]} |`).join('\n'),
     '## Still open (do not decide these for us)\n\n' + (open ? open.split('\n').filter(Boolean).map(l => '- ' + l.replace(/^[-*]\s*/, '')).join('\n') : '- (none yet)'),
-    '## Lessons learned\n\nWhen we correct you, add a line here so it does not happen again.\n\n- (none yet)'
+    '## Lessons learned\n\nWhen we correct you, add a line here so it does not happen again.\n\n' + (val('setback') ? '- From a past setback: ' + val('setback').replace(/\n+/g, ' ') : '- (none yet)')
   ]));
 
   /* drop knowledge files that have no answers yet (voice.md and memory.md always have defaults) */
@@ -2205,7 +2249,6 @@ Read it back. If it does not sound like something we would say to a customer fac
   r(val('handoff') && 'Stop and hand it to a person when: ' + val('handoff'));
   r(val('private') && 'Keep this private: ' + val('private'));
   r(val('required_wording') && 'Always use this wording when it applies: ' + val('required_wording'));
-  r(val('never_promise') && 'Never promise anything listed under "What we never promise" in brand.md.');
   r(val('fd_allergens') && 'Describe allergens only with the allergen statement in business.md. If a question goes beyond it, say you are not sure and hand it to a person.');
   r(val('md_never') && 'Never ask for, accept or repeat patient or study details: ' + val('md_never'));
   r(val('wl_claims') && 'Health claims to avoid: ' + val('wl_claims'));

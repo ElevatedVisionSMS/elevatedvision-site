@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /discovery/
+Disallow: /welcome/
 
 Sitemap: https://elevatedvision.today/sitemap.xml
