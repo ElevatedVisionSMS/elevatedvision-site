@@ -15,6 +15,7 @@
 --btn:light-dark(#111111,#F2EDDB);--btnink:light-dark(#F2EDDB,#111111);--tau:#62574E;--glow:light-dark(#62574E,#C9B9A6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:700;letter-spacing:-.01em}
 h1{font-size:clamp(34px,5.4vw,54px)}h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:19px}
@@ -708,9 +709,10 @@ document.addEventListener('click', e => {
 });
 
 /* join screen picture */
+const FAN = ['Who you are', 'Who you serve', 'House rules', 'How you sound', 'How you market', 'How work gets done', 'Answers to FAQs', 'What you decided'];
 $('fan').innerHTML = BRAIN.map((b, i) => {
   const col = i % 2, row = Math.floor(i / 2), live = b[2];
-  return `<div class="f ${live ? 'live' : ''}" style="left:${7 + col * 46}%;top:${6 + row * 19}%;transform:rotate(${live ? -2 + col * 3 : (i % 3 - 1) * 2}deg)"><b>${esc(b[0])}</b>${esc(b[1].split(',')[0])}</div>`;
+  return `<div class="f ${live ? 'live' : ''}" style="left:${7 + col * 46}%;top:${6 + row * 19}%;transform:rotate(${live ? -2 + col * 3 : (i % 3 - 1) * 2}deg)"><b>${esc(b[0])}</b>${esc(FAN[i])}</div>`;
 }).join('') + '<div class="tag"><span></span>You build these 2 today</div>';
 $('eventName').textContent = S.event;
 if (filled(st.biz) || filled(st.first)) $('resumeBtn').hidden = false;
