@@ -279,6 +279,7 @@ pre,.scroll{overflow-x:auto}
         <h3 style="margin-top:28px" id="howT">Set it up</h3>
         <div class="tabs" id="howTabs"></div>
         <ol class="steps" id="howSteps"></ol>
+        <div id="howIns" style="margin-top:14px"></div>
       </div>
       <div class="next" id="nextBox">
         <div>
@@ -788,7 +789,7 @@ function renderQ() {
     A.services = rows;
     rows.forEach((r, i) => {
       const d = document.createElement('div'); d.className = 'offer';
-      [['o', 'Offer'], ['p', 'Starting price'], ['i', 'What is included']].forEach(([k, ph]) => {
+      [['o', 'Offer'], ['p', 'Price'], ['i', 'What is included']].forEach(([k, ph]) => {
         const f = document.createElement('input'); f.placeholder = ph; f.value = r[k] || ''; f.setAttribute('aria-label', `Offer ${i + 1}: ${ph}`);
         f.addEventListener('input', () => { A.services[i][k] = f.value; changed(); }); d.append(f);
       });
@@ -915,7 +916,8 @@ function showDownloads() {
   const tabs = ['claude', 'chatgpt', 'gemini', 'copilot'];
   const drawHow = k => {
     $('howTabs').innerHTML = tabs.map(t => `<button type="button" class="chip" data-t="${t}" aria-pressed="${t === k}">${HOW[t][0]}</button>`).join('');
-    $('howSteps').innerHTML = `<li>Make one Google Drive folder and save all 3 files there. Claude, ChatGPT and Gemini can all add files from Drive.</li>` + HOW[k][2].map(s => `<li>${esc(s)}</li>`).join('') + `<li>Paste these instructions:<div class="ex" style="margin-top:8px">${esc(instructions())}</div><button class="btn ghost sm" type="button" id="cpIns" style="margin-top:8px">Copy instructions</button></li>`;
+    $('howSteps').innerHTML = `<li>Make one Google Drive folder and save all 3 files there. Claude, ChatGPT and Gemini can all add files from Drive.</li>` + HOW[k][2].map(s => `<li>${esc(s)}</li>`).join('');
+    $('howIns').innerHTML = `<b>Your instructions</b><div class="ex" style="margin-top:6px">${esc(instructions())}</div><button class="btn ghost sm" type="button" id="cpIns" style="margin-top:8px">Copy instructions</button>`;
     $('cpIns').onclick = () => copy(instructions(), 'Instructions');
   };
   $('howTabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) drawHow(b.dataset.t); };
